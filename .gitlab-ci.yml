@@ -23,7 +23,6 @@ fab:
   stage: fab
   script:
     - mkdir -p fab/gerbers
-    - kicad-cli sch export bom --format-preset CSV --group-by Value --exclude-dnp --output fab/${CI_PROJECT_NAME}_pcba_bom.csv ${CI_PROJECT_NAME}.kicad_sch
     - kicad-cli pcb drc --format report --output fab/${CI_PROJECT_NAME}_drc.txt ${CI_PROJECT_NAME}.kicad_pcb
     - kicad-cli pcb export pos --output fab/${CI_PROJECT_NAME}_pcba_pos.pos ${CI_PROJECT_NAME}.kicad_pcb
     - kicad-cli pcb export drill --output fab/${CI_PROJECT_NAME}_drill ${CI_PROJECT_NAME}.kicad_pcb
@@ -58,7 +57,10 @@ package:
   script:
     # Simple collection of only files used with CircuitHub
     - mkdir -p package
-    - kicad-cli sch export bom --format-preset CSV --group-by Value --exclude-dnp --fields 'Refs,Value,Footprint,${QUANTITY},DNP,Manufacturer,Manufacturer_Part_Number' --output package/${CI_PROJECT_NAME}_pcba_bom.csv ${CI_PROJECT_NAME}.kicad_sch
+    - kicad-cli sch export bom --format-preset CSV --group-by Value
+      --labels 'Reference Designators,Description,Value,DNP,Manufacturer,Manufacturer Part Number'
+      --fields 'Reference,Description,Value,DNP,Manufacturer,Manufacturer_Part_Number'
+      --output package/${CI_PROJECT_NAME}_pcba_bom.csv ${CI_PROJECT_NAME}.kicad_sch
     - cp *.kicad_sch package/
     - cp ${CI_PROJECT_NAME}.kicad_pcb package/
     - cp ${CI_PROJECT_NAME}.kicad_pro package/

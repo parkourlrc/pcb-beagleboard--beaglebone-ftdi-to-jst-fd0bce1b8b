@@ -139,7 +139,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3-pin 1mm socket right angle"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -147,6 +147,32 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "58a90ca4-a6b7-4837-9e54-7b16b950dc2d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "SM03B-SRSS-TB"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e4bd22f8-6588-4b7d-b301-1df6897e490b")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -410,7 +436,7 @@
 		(path "/14da7670-3a7f-4218-997b-cdecaa21ace2")
 		(sheetname "Root")
 		(sheetfile "beaglebone-ftdi-to-jst.kicad_sch")
-		(attr through_hole)
+		(attr through_hole exclude_from_bom)
 		(fp_line
 			(start -2 -1.775)
 			(end -2 14.5)

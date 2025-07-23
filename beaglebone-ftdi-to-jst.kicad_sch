@@ -948,7 +948,7 @@
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
@@ -1071,7 +1071,25 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3-pin 1mm socket right angle"
+			(at 140.97 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 140.97 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" "SM03B-SRSS-TB"
 			(at 140.97 88.9 0)
 			(effects
 				(font
