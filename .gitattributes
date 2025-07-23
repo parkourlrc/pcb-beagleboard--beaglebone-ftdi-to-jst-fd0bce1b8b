@@ -1,0 +1,6 @@
+*.kicad_sch text
+*.kicad_pcb text
+*.kicad_mod text
+fp-lib-table text
+.gitattributes text
+.gitignore text
